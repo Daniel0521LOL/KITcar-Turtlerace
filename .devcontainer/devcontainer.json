@@ -31,19 +31,9 @@
   "runArgs": [
     "--net=host",
     "-e",
-    "DISPLAY=${env:DISPLAY}"
+    "DISPLAY=host.docker.internal:0"
   ],
   "mounts": [
-    {
-      "source": "/tmp/.X11-unix",
-      "target": "/tmp/.X11-unix",
-      "type": "bind"
-    },
-    {
-      "source": "/dev/dri",
-      "target": "/dev/dri",
-      "type": "bind"
-    }
   ],
   "postCreateCommand": {
     "chown-ws": "sudo chown -R kitcar /home/ws/",
